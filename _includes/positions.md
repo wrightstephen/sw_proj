@@ -1,12 +1,13 @@
 - Professor, Department of [Computer Sciences](http://www.cs.wisc.edu/) at UW-Madison (2023-2025).
   - Past Chair, Department of Computer Sciences at UW-Madison, 2023-2025.
-  - Hilldale Professor, UW-Madison, 2024-.
+  - Vilas Research Professor, UW-Madison, 2025-.
+  - Hilldale Professor, UW-Madison, 2024-2026.
   - George B. Dantzig Professor of Computer Sciences, 2015-.
   - Sheldon B. Lubar Chair of Computer Sciences, 2016-2026.
   - Amar and Balinder Sohi Professor of Computer Sciences, 2015-2016.
-- George B. Dantzig Prize from the Mathematical Optimization Society and SIAM, 2024.
-- National Academy of Engineering, 2024.
 - ICM Plenary Lecture, 2026.
+- National Academy of Engineering, 2024.
+- George B. Dantzig Prize from the Mathematical Optimization Society and SIAM, 2024.
 - Khachiyan Prize from INFORMS Optimization Society, 2020.
 - W. R. G. Baker Award, IEEE, 2014.
 - NeurIPS Test of Time Award, 2020.
@@ -18,5 +19,6 @@
 
 ## Office
 
-- 6508 Morgridge Hall (1205 W University Avenue, Madison, WI 53706) **Office Hours:** Tuesday 3-4, Thursday 3-4.
+- 6508 Morgridge Hall (1205 W University Avenue, Madison, WI 53706)
+- **Office Hours:** Tuesday 3-4, Thursday 3-4.
 - Wisconsin Institute for Discovery (330 N Orchard Street, Madison, WI 53706)
