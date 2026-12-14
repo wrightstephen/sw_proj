@@ -99,13 +99,13 @@ nav a[aria-current], nav a:hover { border-color: white; }
   border-radius: 3px;
 }
 .profiles { display: flex; flex-wrap: wrap; gap: .6rem 1.7rem; list-style: none; padding: 0; }
-.profiles a, .email, .back, #current-research p > a:only-child {
+.profiles a, .email, .back, .publication-links a {
   font-weight: 600;
   text-decoration: none;
   font-size: 1rem;
 }
 .profiles a { gap: .45rem; font-size: 1.065rem; }
-.profiles a:hover, .email:hover, .back:hover, #current-research p > a:hover { text-decoration: underline; }
+.profiles a:hover, .email:hover, .back:hover, .publication-links a:hover { text-decoration: underline; }
 .profiles svg { color: var(--red); }
 
 /* Each Markdown file becomes a section. */
@@ -125,7 +125,9 @@ nav a[aria-current], nav a:hover { border-color: white; }
 .details li { padding-left: .2rem; }
 .details li + li { margin-top: .55rem; }
 .details li::marker { color: var(--red); font-size: .78em; }
-#current-research p > a:only-child::after { content: ' →'; }
+.publication-links { display: flex; flex-wrap: wrap; gap: .45rem 1.5rem; }
+.publication-links a::after { content: ' →'; }
+.publication-links a[href^="https://"]::after { content: ' ↗'; }
 #publications ul, #teaching ul, #positions ul, article ul { list-style: none; padding: 0; }
 #publications li { padding: 0; font-size: 1.075rem; color: var(--gray); }
 #publications li + li { margin-top: 1.65rem; }

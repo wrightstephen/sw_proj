@@ -16,3 +16,10 @@ You can watch more of my talks on [YouTube](https://www.youtube.com/playlist?lis
 - [MW](https://research.cs.wisc.edu/htcondor/mw/) and its predecessor, metaNEOS, explored grid computing for optimization.
 - [Sampling methods for stochastic programming](https://pages.cs.wisc.edu/~swright/stochastic/sampling/)
 - [Mathematical Optimization Society](https://www.mathopt.org/) and [SIAM Activity Group on Optimization](https://www.siam.org/get-involved/connect-with-a-community/activity-groups/optimization/)
+
+### Software
+
+- [PCx](https://pages.cs.wisc.edu/~swright/PCx/) solves linear programs and [OOQP](https://pages.cs.wisc.edu/~swright/ooqp/) solves convex quadratic programs.
+- [GPSR](https://www.lx.it.pt/~mtf/GPSR/) and [SpaRSA](https://www.lx.it.pt/~mtf/SpaRSA/) are algorithms for sparse reconstruction. We also have [GPU implementations](https://pages.cs.wisc.edu/~swright/GPUreconstruction/) for signal and image processing.
+- [TV denoising](https://pages.cs.wisc.edu/~swright/TVdenoising/) uses total variation to remove noise from images.
+- [LPS](https://pages.cs.wisc.edu/~swright/LPS/) solves regularized logistic regression problems.

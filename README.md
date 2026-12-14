@@ -7,10 +7,10 @@ For a routine update, edit the Markdown file in this table. The header, navigati
 | To update | Edit |
 | --- | --- |
 | Biography, appointments below the name, email, photo path and profile links | [index.md](index.md) |
-| Research and software | [_sections/10-research.md](_sections/10-research.md) |
+| Research and publication links | [_sections/10-research.md](_sections/10-research.md) |
 | Books, corrections and programs | [_sections/20-books.md](_sections/20-books.md) |
 | Courses and office hours | [_sections/30-teaching.md](_sections/30-teaching.md) |
-| Talks and resources | [_sections/40-talks.md](_sections/40-talks.md) |
+| Talks, resources and software | [_sections/40-talks.md](_sections/40-talks.md) |
 | Appointment dates, honors and service | [_sections/50-positions.md](_sections/50-positions.md) |
 | Office locations and maps | [_sections/60-contact.md](_sections/60-contact.md) |
 | Selected papers and PDF links | [sample_publications.md](sample_publications.md) |
