@@ -4,5 +4,7 @@
   <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ profile.full_name | escape }} · UW–Madison</title>
   <meta name="description" content="{{ profile.full_name | escape }}, {{ profile.appointments | join: ' and ' | escape }} at the University of Wisconsin–Madison.">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
-  <link rel="stylesheet" href="{{ '/css/main.css' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/source-sans-3-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/source-serif-4-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/css/main.css' | relative_url }}?v={{ site.github.build_revision | default: 'source' }}">
 </head>
