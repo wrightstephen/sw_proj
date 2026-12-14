@@ -1,16 +1,6 @@
-<div class="navbar navbar-default navbar-fixed-bottom">
-  <div class="container">
-    <! -- for copyright -->
-    <p class="navbar-text pull-left">© 2025 Stephen Wright. All rights reserved.
-    </p>
-    <p class="navbar-text pull-right">
-            {% include social-footer.html %}
-    </p>
+<footer>
+  <div class="wrap">
+    <span>© {{ site.time | date: '%Y' }} {{ profile.full_name | escape }} · <a href="https://www.wisc.edu/">University of Wisconsin–Madison</a></span>
+    <a href="#top">Back to top ↑</a>
   </div>
-</div>
-
-<script>
-  $(function () {
-    $('[data-toggle="popover"]').popover()
-  })
-</script>
+</footer>

@@ -1,6 +1,9 @@
-
 .DS_Store
-assets/.DS_Store
-.DS_Store
-.DS_Store
-assets/.DS_Store
+*~
+.bundle/
+vendor/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+_preview/
+_site/

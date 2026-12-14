@@ -1,194 +1,36 @@
 ---
 layout: default
 ---
-{% assign theme = site.data.themes[site.ui_theme] %}
+<section id="about" aria-labelledby="name">
+  <div class="identity">
+    <h1 id="name">{{ page.full_name | escape }}</h1>
+    {% for role in page.appointments %}
+      <p>{{ role | escape }}</p>
+    {% endfor %}
+  </div>
+  <img class="portrait" src="{{ page.portrait | relative_url }}" width="400" height="494" alt="{{ page.full_name | escape }}">
+  <div class="intro">
+    {{ content }}
+    <ul class="profiles" aria-label="Contact and profiles">
+      <li><a href="mailto:{{ page.email | escape }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+        {{ page.email | escape }}</a></li>
+      <li><a href="{{ page.scholar | escape }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m1 9 11-5 11 5-11 5L1 9Zm4 2v6q7 5 14 0v-6m3-1v7"/></svg>
+        Google Scholar</a></li>
+    </ul>
+  </div>
+</section>
 
-<!-- CSS for alternating solid background colors -->
-{% assign theme = site.data.themes[site.ui_theme] %}
-
-<!-- CSS for alternating solid background colors -->
-<style>
-  body, html {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-  }
-
-  .container-fluid {
-    padding: 0;
-    width: 100%;
-  }
-
-  .bg-light {
-    background-color: #f9f9f9; /* Light background color */
-  }
-
-  .profile-picture {
-    margin-top: 15px; /* Adjust this value to control how much you want to lower the image */
-  }
-
-</style>
-
-{% assign section_index = 0 %} <!-- Initialize counter -->
-
-<!-- ABOUT ME SECTION -->
-<div id="about" class="card mx-auto border-0" style="position:relative;background-color:{{theme.home-background-color}};">
-  <div class="row">
-    <div class="col-md-4 profile-picture"> <!-- Added profile-picture class here -->
-      {% if site.animate %}
-        <img src="assets/cropped.png" class="img-thumbnail float-left animate__animated animate__fadeInLeft shadow bg-white rounded" alt="...">
-      {% else %}
-        <img src="assets/cropped.png" class="img-thumbnail float-left" alt="...">
+{% assign sections = site.sections | sort: 'path' %}
+{% for item in sections %}
+  <section id="{{ item.anchor }}" class="section" aria-labelledby="title-{{ item.anchor }}">
+    <h2 id="title-{{ item.anchor }}">{{ item.title | escape }}</h2>
+    <div class="details">
+      {% if item.anchor == 'contact' %}
+        <a class="email" href="mailto:{{ page.email | escape }}">{{ page.email | escape }}</a>
       {% endif %}
+      {{ item.output }}
     </div>
-    <div class="col-md-8">
-      {% if site.animate %}
-      <div class="card-body animate__animated animate__fadeInRight" style="color:{{theme.education-font-color}};">
-      {% else %}
-      <div class="card-body mt-0" style="color:{{theme.education-font-color}};">
-      {% endif %}
-        <p style="color:{{theme.education-font-color}};">{{ content | markdownify }}</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-<!-- Positions Section -->
-<div id="positions" class="container-fluid p-5 {% if section_index | modulo: 2 == 0 %}bg-light{% else %}bg-dark{% endif %}">
-  <div class="row">
-    <div class="col-md-12">
-      {% if site.animate %}
-      <div class="card-body animate__animated animate__fadeInUp" style="color:{{theme.research-font-color}};">
-      {% else %}
-      <div class="card-body" style="color:{{theme.research-font-color}};">
-      {% endif %}
-        <h2>Positions and Awards</h2>
-        {% capture my_include %}{% include positions.md %}{% endcapture %}
-        {{ my_include | markdownify }}
-      </div>
-    </div>
-  </div>
-</div>
-  
-{% assign section_index = section_index | plus: 1 %}
-
-<!-- Current Research Section -->
-<div id="current-research" class="row mt-4">
-  <div class="col-md-12">
-    {% if site.animate %}
-    <div class="card-body animate__animated animate__fadeInUp" style="color:{{theme.research-font-color}};">
-    {% else %}
-    <div class="card-body" style="color:{{theme.research-font-color}};">
-    {% endif %}
-      <h2>Research</h2>
-      <!-- Include the Markdown content for Current Research -->
-      {% capture my_include %}{% include current-research.md %}{% endcapture %}
-      {{ my_include | markdownify }}
-    </div>
-  </div>
-</div>
-
-<!-- Publications Section -->
-<div id="publications" class="container-fluid p-5 {% if section_index | modulo: 2 == 0 %}bg-light{% else %}bg-dark{% endif %}">
-  <div class="row">
-    <div class="col-md-12">
-      {% if site.animate %}
-      <div class="card-body animate__animated animate__fadeInUp" style="color:{{theme.research-font-color}};">
-      {% else %}
-      <div class="card-body" style="color:{{theme.research-font-color}};">
-      {% endif %}
-        <h2>Books</h2>
-        {% capture my_include %}{% include publications.md %}{% endcapture %}
-        {{ my_include | markdownify }}
-      </div>
-    </div>
-  </div>
-</div>
-
-{% assign section_index = section_index | plus: 1 %}
-
-<!-- Teaching Section -->
-<div id="teaching" class="row mt-4">
-  <div class="col-md-12">
-    {% if site.animate %}
-    <div class="card-body animate__animated animate__fadeInUp" style="color:{{theme.research-font-color}};">
-    {% else %}
-    <div class="card-body" style="color:{{theme.research-font-color}};">
-    {% endif %}
-      <h2>Teaching</h2>
-      <!-- Include the Markdown content for Teaching -->
-      {% capture my_include %}{% include teaching.md %}{% endcapture %}
-      {{ my_include | markdownify }}
-    </div>
-  </div>
-</div>
-
-<!-- Talks and Links Section -->
-<div id="talks-links" class="container-fluid p-5 {% if section_index | modulo: 2 == 0 %}bg-light{% else %}bg-dark{% endif %}">
-  <div class="row">
-    <div class="col-md-12">
-      {% if site.animate %}
-      <div class="card-body animate__animated animate__fadeInUp" style="color:{{theme.research-font-color}};">
-      {% else %}
-      <div class="card-body" style="color:{{theme.research-font-color}};">
-      {% endif %}
-        <h2>Talks and Links</h2>
-        {% capture my_include %}{% include talks-and-links.md %}{% endcapture %}
-        {{ my_include | markdownify }}
-      </div>
-    </div>
-  </div>
-</div>
-
-{% assign section_index = section_index | plus: 1 %}
-
-<!-- Contact Section -->
-<div id="contact" class="row mt-4">
-  <div class="col-md-12">
-    {% if site.animate %}
-    <div class="card-body animate__animated animate__fadeInUp" style="color:{{theme.research-font-color}};">
-    {% else %}
-    <div class="card-body" style="color:{{theme.research-font-color}};">
-    {% endif %}
-      <h2>Contact</h2>
-      <!-- Include the Markdown content for Contact -->
-      {% capture my_include %}{% include contact-info.md %}{% endcapture %}
-      {{ my_include | markdownify }}
-    </div>
-  </div>
-</div>
-
-
-<!-- ANIMATE.JS ANIMATE LIBRARY
-<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha512-z4OUqw38qNLpn1libAN9BsoDx6nbNFio5lA6CuTp9NlK83b89hgyCVq+N5FdBJptINztxn1Z3SaKSKUS5UP60Q==" crossorigin="anonymous"></script>
--->
-
-
-<!--JS FUNCTION FOR RECENT WORK SECTION -->
-<script>
-    $('#test-list a').on('click', function (e) {
-    e.preventDefault()
-    $(this).tab('show')
-    })
-</script>
-
-<!-- OPTIONAL TOAST JS FUNCTION-->
-<script>
-    $(document).ready(function() {
-        $(".toast").toast("show");
-    });
-</script>
-
-
-<script>
-$('body').scrollspy({ target: '#list-example' })
-</script>
-
-<script>
-$('.collapse').collapse()
-</script>
-
-<script>
-$('.show').show()
-</script>
+  </section>
+{% endfor %}

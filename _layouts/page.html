@@ -1,39 +1,12 @@
-<!DOCTYPE html>
-{% assign theme = site.data.themes[site.ui_theme] %}
-<html>
-  {% include head-blog.html %}
-  <body>
-    {% include nav.html %}
-    <div class="container">
-      {% if page.header-img %}
-      <div class="card border-0">
-          <div class="card-body">
-            <p class="card-text">
-                {{ content }}
-            </p>
-            {% if page.last-updated %}
-              <p class="card-text"><small class="text-muted">This page was last updated at {{ "now" | date: "%Y-%m-%d %H:%M" }}.</small></p>
-            {% endif %}
-          </div>
-      </div>
-      {% else %}
-      <div class="card border-0">
-          <div class="card-body">
-            <p class="card-text">
-                {{ content }}
-            </p>
-            {% if page.last-updated %}
-              <p class="card-text"><small class="text-muted">This page was last updated at {{ "now" | date: "%Y-%m-%d %H:%M" }}.</small></p>
-            {% endif %}
-          </div>
-      </div>
-      {% endif %}
-    </div>
-    {% include footer.html %}
-
-    <br>
-    <br>
-    {{site.categories.Projects}}
-  </div>
-  </body>
-</html>
+---
+layout: default
+---
+<article>
+  {% assign profile = site.pages | where: 'layout', 'home' | first %}
+  <a class="back" href="{{ '/' | relative_url }}">← {{ profile.full_name | escape }}</a>
+  <h1>{{ page.title | escape }}</h1>
+  {% if page.show_scholar %}
+    <p>See my <a href="{{ profile.scholar | escape }}">Google Scholar profile</a> for a longer list of papers and citations.</p>
+  {% endif %}
+  {{ content }}
+</article>

@@ -1,24 +1,20 @@
-<nav class="navbar navbar-expand-lg glowing-border mb-4" style="font-family:{{ theme.link-font }};background-color:{{ theme.nav-color }};">
-  <a class="navbar-brand" href="/sw_proj/" style="padding-left: 50px;"> <!-- Remove default padding -->
-    <!-- Increase the logo image size -->
-    <img src="{{ '/assets/logo.png' | relative_url }}" alt="Logo" style="height: 70px; margin-left: 0; margin-right: 300px;"> <!-- Increased height to 80px -->
-    <h4 style="font-family:{{ theme.title-font }};font-weight:600;color:{{ theme.nav-text}};display:inline-block;"></h4>
-  </a>
-  <button class="navbar-toggler text-{{ theme.button-color }}" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-    <i class="{{ site.nav-dIcon }}"></i>
-  </button>
-  <div class="collapse navbar-collapse" id="navbarSupportedContent">
-    <ul class="navbar-nav ml-auto">
-        {% for item in site.data.nav.links %}
-              <li class="nav-item">
-                  <a href="{{ item.url }}" class="nav-link" style="font-family:{{ theme.link-font }};color:{{ theme.nav-text}};">{{ item.title }}</a>
-              </li>
-        {% endfor %}
-    </ul>
-    <ul class="navbar-nav ml-auto">
-      <li class="nav-item">
-        {% include social.html %}
-      </li>
-    </ul>
+<header class="masthead">
+  <div class="wrap bar">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ profile.full_name | escape }} at UW–Madison, home">
+      <img src="{{ '/assets/logo.png' | relative_url }}" width="1201" height="405" alt="University of Wisconsin–Madison">
+    </a>
+    <button type="button" aria-expanded="false" aria-controls="navigation" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+      Menu
+    </button>
+    <nav id="navigation" aria-label="Main">
+      {% assign items = site.sections | sort: 'path' %}
+      {% assign home = '/' | relative_url %}
+      {% if page.layout == 'home' %}{% assign home = '' %}{% endif %}
+      <a href="{{ home }}#about"{% if page.layout == 'home' %} aria-current="location"{% endif %}>About</a>
+      {% for item in items %}
+        <a href="{{ home }}#{{ item.anchor }}">{{ item.nav | default: item.title | escape }}</a>
+      {% endfor %}
+    </nav>
   </div>
-</nav>
+</header>
