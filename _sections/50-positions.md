@@ -18,6 +18,8 @@ I am a Discovery Fellow at the [Wisconsin Institute for Discovery](https://wid.w
 
 Before coming to Madison, I worked at [Argonne National Laboratory](https://www.anl.gov/mcs) from 1990 to 2001, becoming a senior computer scientist in 1998. I also held a part-time professorship in computer science at the [University of Chicago](https://www.uchicago.edu/en) from 2000 to 2001.
 
+I received my Ph.D. in mathematics from the University of Queensland in 1984 and was appointed Honorary Professor there in 2024.
+
 ### Selected honors
 
 - **2026** [Plenary lecture, International Congress of Mathematicians](https://www.cs.wisc.edu/2026/05/26/steve-wright-plenary-speaker-at-icm-2026-and-vilas-research-professor/)
@@ -29,5 +31,7 @@ Before coming to Madison, I worked at [Argonne National Laboratory](https://www.
 - **2011** [SIAM Fellow](https://www.siam.org/programs-initiatives/prizes-awards/fellows-program/)
 
 ### Professional service
+
+I am editor-in-chief of the *MOS–SIAM Series on Optimization*.
 
 I served as editor-in-chief of the *SIAM Journal on Optimization* from 2014 to 2019 and *Mathematical Programming, Series B* from 2003 to 2007. I chaired the [Mathematical Optimization Society](https://www.mathopt.org/) from 2007 to 2010 and served on the [SIAM](https://www.siam.org/) Board of Trustees from 2005 to 2014.
